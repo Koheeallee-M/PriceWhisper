@@ -1,3 +1,19 @@
+async function getClientId() {
+    const result = await chrome.storage.local.get("client_id");
+
+    if (result.client_id) {
+        return result.client_id;
+    }
+
+    const clientId = crypto.randomUUID();
+
+    await chrome.storage.local.set({
+        client_id: clientId
+    });
+
+    return clientId;
+}
+
 
 const scanButton = document.getElementById("scan-button");
 const buttonText = document.getElementById("button-text");

@@ -1,3 +1,19 @@
+async function getClientId() {
+    const result = await chrome.storage.local.get("client_id");
+
+    if (result.client_id) {
+        return result.client_id;
+    }
+
+    const clientId = crypto.randomUUID();
+
+    await chrome.storage.local.set({
+        client_id: clientId
+    });
+
+    return clientId;
+}
+
 
 const API_URL = "http://127.0.0.1:5000";
 
@@ -553,10 +569,12 @@ async function loadTargetPrice(product) {
   targetCurrencyInput.value = product.currency || "";
   targetStatus.textContent = "Loading saved target...";
 
+  const clientId = await getClientId();
+
   try {
     const response = await fetch(
-      `${API_URL}/api/products/${product.id}/target`
-    );
+    `${API_URL}/api/products/${product.id}/target?client_id=${encodeURIComponent(clientId)}`
+  );
 
     const result = await response.json();
 
@@ -612,6 +630,8 @@ targetForm.addEventListener("submit", async event => {
   targetSaveButton.disabled = true;
   targetStatus.textContent = "Saving target price...";
 
+  const clientId = await getClientId();
+
   try {
     const response = await fetch(
       `${API_URL}/api/products/${targetProductId}/target`,
@@ -622,7 +642,8 @@ targetForm.addEventListener("submit", async event => {
         },
         body: JSON.stringify({
           target_price: targetPrice,
-          target_currency: targetCurrency
+          target_currency: targetCurrency,
+          client_id: clientId
         })
       }
     );

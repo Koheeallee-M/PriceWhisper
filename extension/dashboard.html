@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 <!DOCTYPE html>
 <html lang="en">
@@ -168,3 +169,175 @@
   <script src="dashboard.js"></script>
 </body>
 </html>
+=======
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PriceWhisper | Price Dashboard</title>
+<<<<<<< HEAD
+  <meta name="theme-color" content="#1264d8">
+=======
+>>>>>>> 092e6f7aade79e9289695b779fdfe66424392981
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+<<<<<<< HEAD
+      <div class="dashboard-brand">
+        <img class="brand-logo" src="assets/Gradient PW Finance Growth Logo.png" alt="PriceWhisper PW logo">
+        <div class="dashboard-heading">
+        <p class="eyebrow">PRICEWHISPER</p>
+        <h1>Your price dashboard</h1>
+        <p class="subtitle">Your saved products, recorded prices, and possible matches.</p>
+        </div>
+      </div>
+      <span class="local-badge"><span class="badge-dot"></span> LOCAL DATABASE</span>
+=======
+      <div>
+        <p class="eyebrow">PRICEWHISPER</p>
+        <h1>Your price dashboard</h1>
+        <p class="subtitle">Your saved products, recorded prices, and possible matches.</p>
+      </div>
+      <span class="local-badge">LOCAL DATABASE</span>
+>>>>>>> 092e6f7aade79e9289695b779fdfe66424392981
+    </header>
+
+    <p id="status" class="status" role="status">Loading saved products...</p>
+
+    <section class="panel">
+      <h2>Saved products</h2>
+      <p class="section-help">Select a product to inspect its recorded price history.</p>
+      <div id="products" class="products">
+        <p>Loading...</p>
+      </div>
+    </section>
+
+    
+    <section class="panel">
+      <h2>Target price alert</h2>
+      <p class="section-help">
+        Select a saved product, then set the maximum price you want to pay.
+        PriceWhisper will check your target when you scan the product again.
+      </p>
+
+      <p id="target-product-name">
+        Select a product from your saved products above.
+      </p>
+
+      <form id="target-form" class="search-form">
+        <input
+          id="target-price"
+          type="number"
+          min="0"
+          step="0.01"
+          placeholder="Your target price"
+          aria-label="Target price"
+          required
+          disabled
+        >
+
+        <input
+          id="target-currency"
+          type="text"
+          maxlength="10"
+          placeholder="Currency (e.g. MUR)"
+          aria-label="Target currency"
+          required
+          disabled
+        >
+
+        <button id="target-save-button" type="submit" disabled>
+          Save target
+        </button>
+      </form>
+
+      <p id="target-status" class="section-help" role="status">
+        Choose a product to configure its target price.
+      </p>
+    </section>
+
+
+    <section class="panel">
+      <h2>Compare possible matches</h2>
+      <p class="section-help">
+        Search using shared product keywords, such as a brand and model.
+        Results are candidates, not guaranteed identical products.
+      </p>
+      <form id="compare-form" class="search-form">
+        <input
+          id="search-query"
+          type="search"
+          placeholder="Enter product keywords..."
+          minlength="2"
+          required
+        >
+        <button type="submit">Find prices</button>
+      </form>
+      <div id="comparison-results" class="comparison-results">
+        <p>Search your saved products to compare possible matches.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="history-title">Price history</h2>
+      <p id="history-description" class="section-help">
+        Select a saved product above to view its recorded prices.
+      </p>
+      <div class="chart-wrap">
+        <canvas id="history-chart" aria-label="Product price history chart"></canvas>
+      </div>
+      <div id="history-details" class="history-details"></div>
+    </section>
+
+    
+    <section class="panel">
+<<<<<<< HEAD
+      <h2>Price Prediction</h2>
+=======
+      <h2>AI Price Prediction</h2>
+>>>>>>> 092e6f7aade79e9289695b779fdfe66424392981
+      <p class="section-help">
+        View a statistical estimate based on a product's saved price history.
+        Predictions are estimates, not guarantees.
+      </p>
+
+      <p id="prediction-product-name">
+        Select a saved product to view its prediction.
+      </p>
+
+<<<<<<< HEAD
+      <p id="prediction-status" class="section-help">
+          Select a product to analyse its price history.
+        </p>
+
+      <div id="prediction-results" aria-live="polite"></div>
+=======
+      <div id="prediction-results" aria-live="polite">
+        <p id="prediction-status" class="section-help">
+          Select a product to analyse its price history.
+        </p>
+      </div>
+>>>>>>> 092e6f7aade79e9289695b779fdfe66424392981
+
+      <button id="prediction-refresh-button" type="button" disabled>
+        Refresh prediction
+      </button>
+    </section>
+
+<<<<<<< HEAD
+=======
+
+>>>>>>> 092e6f7aade79e9289695b779fdfe66424392981
+    <footer>
+      PriceWhisper · Prices are based on recorded scans, not live market feeds.
+    </footer>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
+>>>>>>> 1db5a795b2b85617e0e44987dc58e9411cfe78ff
